@@ -33,7 +33,8 @@ Absolutely Theme includes four variants for different lighting conditions:
 - Accent colors are reserved for meaningful states like links, cursor, active items, search, and warnings.
 - Explicit Modern UI and Agents surfaces with clearer floating-panel separation and visible keyboard focus states.
 - Consistent light, warm light, dark, and Proof variants.
-- Proof uses a unified paper background, green primary buttons, and neutral interaction states. Vue highlighting separates template tags, attribute names, and values while keeping script strings and static attribute values consistent.
+- Proof uses a unified paper background across the editor, side bar, and terminal, with green primary buttons and neutral selections.
+- In Proof, Vue templates and React JSX and TSX use the same colors for components, native tags, attributes, and quoted values. Dynamic bindings retain their JavaScript or TypeScript highlighting.
 
 ---
 
@@ -81,7 +82,7 @@ Add this to your `settings.json` for a modern, distraction-free aesthetic:
 
 VS Code 1.129 introduced an experimental modern workbench with floating, rounded panels. Absolutely Theme includes dedicated surface, border, input, badge, and status colors for this layout.
 
-This version of Absolutely Theme requires VS Code 1.129 or later so all Modern UI color tokens are validated and applied consistently.
+Absolutely Theme requires VS Code 1.129 or later. Newer color settings take effect in versions that support them.
 
 For a compact horizontal layout:
 
@@ -113,6 +114,20 @@ If you prefer the traditional vertical Activity Bar, use its compact size instea
 `workbench.activityBar.compact` only affects the vertical Activity Bar. Modern UI is still experimental, so its layout may change in future VS Code releases.
 
 In VS Code 1.143, the `connected` editor tab style reads active background overrides from color customizations. Absolutely Theme supplies theme-scoped defaults for these colors so both `connected` and `pill` show the current tab against the unified editor background. Your own color customizations can override these defaults.
+
+With [VS Code 1.147 or later](https://code.visualstudio.com/updates/v1_147#_customize-panel-corners-and-spacing), `workbench.experimental.modernUIEditorTabStyle` also controls horizontal side bar and panel tabs. Choose `connected` for tabs that join the panel or `pill` for separate rounded tabs.
+
+For Proof, try a 6 px corner radius and keep the default panel spacing. Add this optional setting to your user settings. It applies across themes with Modern UI enabled and leaves individual tab corners unchanged.
+
+```json
+{
+  "workbench.sizeCustomizations": {
+    "panels.cornerRadius": 6
+  }
+}
+```
+
+You can override the radius for individual areas with `primarySideBar.cornerRadius`, `secondarySideBar.cornerRadius`, `editorArea.cornerRadius`, `toolsPanel.cornerRadius`, `activityBar.cornerRadius`, and `agentsWindow.chatPanels.cornerRadius` inside `workbench.sizeCustomizations`.
 
 ### Override Colors
 
